@@ -9,33 +9,26 @@ import Foundation
 
 @Observable
 class HomeViewModel {
-    let request = TMDBMoviesRepository(apiService: NetworkService())
-    var movies : [MovieModel] = []
+    var listOfMoviesUseCase : FetchListOfMoviesUseCase
+    let profileUseCase : FetchProfileUseCase
     var searchText = ""
+    var movies : [MovieModel] = []
     
     init() {
-        LikeManager.shared.getFromLocal()
-    }
-    
-    func getProfileInfo() async throws {
-        let profile = try await request.getAccountInfo()
-        Profile.shared.id = profile.id
-        Profile.shared.name = profile.username
-        print(profile.username)
-    }
-    
-    func getListOfMovies() async throws {
-        let result = try await request.getMovies()
-        self.movies = result.movies
-        print(movies)
+        listOfMoviesUseCase = FetchListOfMoviesUseCase(service:
+                                                        MoviesListService(endPoint: Constants.dicoverMoviesPath, accessToken: Constants.accessToken))
+        
+        profileUseCase = FetchProfileUseCase(service:
+                                                ProfileService(endPoint: Constants.getAccountInfoPath,
+                                                               accessToken: Constants.accessToken))
     }
     
     var filteredMovies: [MovieModel] {
             guard !searchText.isEmpty else {
-                return movies
+                return self.movies
             }
 
-            return movies.filter {
+            return self.movies.filter {
                 $0.title.localizedCaseInsensitiveContains(searchText)
             }
     }

@@ -33,8 +33,8 @@ struct HomeView: View {
             }
             .task {
                 do {
-                    try await viewModel.getProfileInfo()
-                    try await viewModel.getListOfMovies()
+                    self.viewModel.movies = try await viewModel.listOfMoviesUseCase.getListOfMovies()
+                    try await viewModel.profileUseCase.fetchProfile()
                 } catch {
                     print("Error caught: ", error.localizedDescription)
                 }

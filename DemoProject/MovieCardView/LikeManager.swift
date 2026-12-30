@@ -8,13 +8,19 @@ import Foundation
 
 @Observable
 class LikeManager {
-    let request = TMDBMoviesRepository(apiService: NetworkService())
+    let request : AddToFavoriteMovieServiceProtocol
     let localFavoriteMovies = UserDefaults.standard
     let dataKey = "favoriteMovies"
-    var favoriteMovies : [MovieModel] = []
+    var favoriteMovies : [MovieModel]
     
     static let shared = LikeManager()
-    private init(){}
+    
+    private init(request: AddToFavoriteMovieServiceProtocol = AddToFavoriteMovieService(endPoint: Constants.addToFavoritePath, accessToken: Constants.accessToken)
+                 , favoriteMovies: [MovieModel] = []) {
+        self.request = request
+        self.favoriteMovies = favoriteMovies
+    }
+    
    
     func toggleLike(_ model: MovieModel) async throws {
         let isFavorite = favoriteMovies.contains(model)

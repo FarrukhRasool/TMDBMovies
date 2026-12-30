@@ -8,13 +8,11 @@ import Foundation
 
 
 struct AddToFavoriteMovieModel: Codable {
-//    let success: Bool
-//    let statusCode: Int
+    let success: Bool
     let message: String
     
     enum CodingKeys: String, CodingKey {
-//        case success = "success"
-//        case statusCode = "status_code"
+        case success = "success"
         case message = "status_message"
     }
 }

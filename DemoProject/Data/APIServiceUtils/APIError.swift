@@ -40,12 +40,14 @@ enum APIError: Error, LocalizedError {
     case httpError(HTTPSError)
     case decodingError
     case networkError
+    case encoddingError
     
     var errorDescription: String? {
         switch self {
         case .decodingError: "failed to decode"
         case .networkError: "network error"
         case .httpError(let error): error.errorDescription
+        case .encoddingError : "failed to encode"
         }
     }
     

@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-
+import Foundation
 
 @main
 struct DemoProjectApp: App {
@@ -21,7 +21,7 @@ struct DemoProjectApp: App {
             // Data layer: repositories
             let movieRepository = MovieListingRepositoryImp(apiService: networkService)
             let profileRepository = ProfileRepositoryImp(apiService: networkService)
-            let favoriteRepository = AddToFavoriteMovieRepositoryImp(apiService: networkService)
+            let favoriteRepository = FavoriteMovieRepositoryImp(apiService: networkService, defaults: .standard)
 
             // Domain layer: use cases
             let fetchListing = FetchListOfMoviesUseCase(service: movieRepository)

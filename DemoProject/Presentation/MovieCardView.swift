@@ -9,7 +9,7 @@ import SwiftUI
 
 struct MovieCardView: View {
     let movie: MovieModel
-    @State private var likeManager = LikeManager.shared
+    @Environment(LikeManager.self) var likeManager
     
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {

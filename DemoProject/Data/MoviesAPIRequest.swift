@@ -7,7 +7,7 @@
 import Foundation
 
 
-struct ListOfMoviesAPIRequest: JSONRequestable {
+struct MovieListingAPIRequest: JSONRequestable {
     var queryParams: [String : String]?
     var body: Encodable?
 

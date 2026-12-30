@@ -9,7 +9,6 @@ import Foundation
 
 @Observable
 final class DetailsViewModel {
-
     let movie: MovieModel
 
     init(movie: MovieModel) {

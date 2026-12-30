@@ -7,21 +7,13 @@
 import Foundation
 
 
-enum HTTPSMethod : String {
-    case get = "GET"
-    case post = "POST"
-    case put = "PUT"
-    case delete = "DELETE"
-}
-
-
 protocol JSONRequestable {
     var endPoint : String { get }
     var method : HTTPSMethod { get }
     var body: Encodable? { get set }
     var queryParams: [String: String]? { get set }
-    func getURL() -> URL
-    func getURLRequest() throws -> URLRequest
+    func getURL(baseURL: URL) -> URL
+    func getURLRequest(baseURL: URL ,accessToken: String) throws -> URLRequest
 }
 
 
@@ -34,21 +26,21 @@ extension JSONRequestable {
         nil
     }
     
-    func getURL() -> URL {
-        var url = Constants.baseURL.appending(path: self.endPoint)
+    func getURL(baseURL: URL) -> URL {
+        var url = baseURL.appending(path: self.endPoint)
         guard let queryParams = self.queryParams?.compactMap({ URLQueryItem(name: $0.key, value: $0.value)})
         else { return url }
         url = url.appending(queryItems: queryParams)
         return url
     }
     
-    func getURLRequest() throws -> URLRequest {
-        var urlRequest = URLRequest(url: self.getURL())
+    func getURLRequest(baseURL: URL, accessToken: String) throws -> URLRequest {
+        var urlRequest = URLRequest(url: self.getURL(baseURL: baseURL))
         urlRequest.httpMethod = method.rawValue
         if let body {
             urlRequest.httpBody = try JSONEncoder().encode(body)
         }
-        urlRequest.setValue("Bearer \(Constants.accessToken)", forHTTPHeaderField: "Authorization")
+        urlRequest.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
         urlRequest.setValue("application/json", forHTTPHeaderField: "accept")
         urlRequest.setValue("application/json", forHTTPHeaderField: "Content-Type")
         return urlRequest

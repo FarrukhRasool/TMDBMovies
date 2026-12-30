@@ -1,5 +1,5 @@
 //
-//  Movie.swift
+//  MovieModel.swift
 //  DemoProject
 //
 //  Created by Farrukh on 28/12/2026.

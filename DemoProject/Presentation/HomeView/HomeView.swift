@@ -8,7 +8,11 @@
 import SwiftUI
 
 struct HomeView: View {
-    @State var viewModel = HomeViewModel()
+    @State private var viewModel: HomeViewModel
+    
+    init(viewModel: HomeViewModel) {
+        self._viewModel = State(initialValue: viewModel)
+    }
     
     var body: some View {
         NavigationStack {
@@ -32,12 +36,7 @@ struct HomeView: View {
                 DetailsView(viewModel: DetailsViewModel(movie: movie))
             }
             .task {
-                do {
-                    try await viewModel.getProfileInfo()
-                    try await viewModel.getListOfMovies()
-                } catch {
-                    print("Error caught: ", error.localizedDescription)
-                }
+                await self.viewModel.load()
             }
         }
     }

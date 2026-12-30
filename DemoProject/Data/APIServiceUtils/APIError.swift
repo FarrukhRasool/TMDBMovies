@@ -7,6 +7,13 @@
 
 import Foundation
 
+enum HTTPSMethod : String {
+    case get = "GET"
+    case post = "POST"
+    case put = "PUT"
+    case delete = "DELETE"
+}
+
 
 enum HTTPSError: Int, LocalizedError {
     case badRequest = 400
@@ -27,7 +34,6 @@ enum HTTPSError: Int, LocalizedError {
         }
     }
 }
-
 
 
 enum APIError: Error, LocalizedError {

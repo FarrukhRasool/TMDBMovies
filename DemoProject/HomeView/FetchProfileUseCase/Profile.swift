@@ -7,7 +7,7 @@
 
 class Profile {
     static let shared = Profile()
-    private init() { }
+    init() { }
 
     var name: String = ""
     var id: Int? = nil

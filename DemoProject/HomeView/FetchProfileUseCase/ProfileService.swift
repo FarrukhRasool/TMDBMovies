@@ -19,13 +19,13 @@ struct ProfileService : ProfileServiceProtocol {
     }
     
     func getAccountInfo() async throws -> ProfileModel {
-        let url = Constants.baseURL.appending(path: Constants.getAccountInfoPath)
+        let url = Constants.baseURL.appending(path: self.endPoint)
         var urlRequest = URLRequest(url: url)
         urlRequest.httpMethod = HTTPSMethod.get.rawValue
         
-        urlRequest.setValue("Bearer \(Constants.accessToken)", forHTTPHeaderField: "Authorization")
+        urlRequest.setValue("Bearer \(self.accessToken)", forHTTPHeaderField: "Authorization")
         urlRequest.setValue("application/json", forHTTPHeaderField: "Content-type")
-        urlRequest.setValue("applicaiton/json", forHTTPHeaderField: "Accept")
+        urlRequest.setValue("application/json", forHTTPHeaderField: "Accept")
         
         let (data, response) = try await session.data(for: urlRequest)
         

@@ -18,7 +18,5 @@ struct FetchProfileUseCase {
     
     func fetchProfile() async throws  {
         let result = try await self.service.getAccountInfo()
-        Profile.shared.name = result.username
-        Profile.shared.id = result.id
     }
 }

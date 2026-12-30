@@ -9,7 +9,7 @@ import SwiftUI
 
 struct DetailsView: View {
     @State var viewModel: DetailsViewModel
-    @State private var likeManager = LikeManager.shared
+    @Environment(LikeManager.self) private var likeManager
     
     var body: some View {
         ScrollView {

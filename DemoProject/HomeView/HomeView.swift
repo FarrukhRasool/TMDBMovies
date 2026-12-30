@@ -32,12 +32,7 @@ struct HomeView: View {
                 DetailsView(viewModel: DetailsViewModel(movie: movie))
             }
             .task {
-                do {
-                    self.viewModel.movies = try await viewModel.listOfMoviesUseCase.getListOfMovies()
-                    try await viewModel.profileUseCase.fetchProfile()
-                } catch {
-                    print("Error caught: ", error.localizedDescription)
-                }
+                await self.viewModel.load()
             }
         }
     }

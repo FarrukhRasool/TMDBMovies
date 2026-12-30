@@ -8,7 +8,8 @@
 import SwiftUI
 
 struct SavedView: View {
-    @State var likeManager =  LikeManager.shared
+    @Environment(LikeManager.self) var likeManager
+    
     var body: some View {
         NavigationStack{
             ScrollView {
@@ -27,6 +28,6 @@ struct SavedView: View {
     }
 }
 
-#Preview {
-    SavedView()
-}
+//#Preview {
+//    SavedView()
+//}

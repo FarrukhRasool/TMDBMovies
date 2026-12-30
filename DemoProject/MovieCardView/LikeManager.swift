@@ -9,16 +9,15 @@ import Foundation
 @Observable
 class LikeManager {
     let request : AddToFavoriteMovieServiceProtocol
-    let localFavoriteMovies = UserDefaults.standard
+    let defaults : UserDefaults
     let dataKey = "favoriteMovies"
-    var favoriteMovies : [MovieModel]
+    var favoriteMovies : [MovieModel] = []
     
-    static let shared = LikeManager()
-    
-    private init(request: AddToFavoriteMovieServiceProtocol = AddToFavoriteMovieService(endPoint: Constants.addToFavoritePath, accessToken: Constants.accessToken)
-                 , favoriteMovies: [MovieModel] = []) {
+    init(request: AddToFavoriteMovieServiceProtocol = AddToFavoriteMovieService(endPoint: Constants.addToFavoritePath, accessToken: Constants.accessToken ),
+        defaults : UserDefaults = UserDefaults.standard) {
         self.request = request
-        self.favoriteMovies = favoriteMovies
+        self.defaults = defaults
+        self.getFromLocal()
     }
     
    
@@ -45,7 +44,7 @@ class LikeManager {
     func saveToLocal(){
         do {
             let data = try JSONEncoder().encode(favoriteMovies)
-            self.localFavoriteMovies.set(data, forKey: dataKey)
+            self.defaults.set(data, forKey: dataKey)
         } catch {
             print(error)
         }
@@ -53,7 +52,7 @@ class LikeManager {
     
     func getFromLocal() {
         do {
-            guard let data = localFavoriteMovies.data(forKey: self.dataKey)
+            guard let data = defaults.data(forKey: self.dataKey)
             else { return  }
             self.favoriteMovies = try JSONDecoder().decode([MovieModel].self, from: data)
           

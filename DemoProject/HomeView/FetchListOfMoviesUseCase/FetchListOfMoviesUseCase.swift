@@ -15,7 +15,6 @@ struct FetchListOfMoviesUseCase {
     
     init(service: MovieListServicesProtocol) {
         self.service = service
-        LikeManager.shared.getFromLocal()
     }
     
     func getListOfMovies() async throws -> [MovieModel] {

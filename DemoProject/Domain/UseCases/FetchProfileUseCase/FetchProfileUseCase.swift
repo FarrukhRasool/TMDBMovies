@@ -4,9 +4,7 @@
 //
 //  Created by Farrukh on 30/12/2026.
 //
-
-
-
+import Foundation
 
 struct FetchProfileUseCase {
     let service : ProfileRepository

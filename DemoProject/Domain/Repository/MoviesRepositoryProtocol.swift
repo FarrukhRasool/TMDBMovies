@@ -6,9 +6,9 @@
 //
 import Foundation
 
-protocol FaviourateMoviesRepository {
+protocol FavoriteMoviesRepository {
     func setFavorite(_ movie: MovieModel, isFavorite: Bool, accountID: Int) async throws -> [MovieModel]
-    func getFaviourateMovies() throws -> [MovieModel]
+    func loadMovies() throws -> [MovieModel]
 }
 
 protocol MovieListingRepository {
@@ -17,4 +17,4 @@ protocol MovieListingRepository {
 
 protocol ProfileRepository {
     func getAccountInfo() async throws -> ProfileModel
-}
+} 

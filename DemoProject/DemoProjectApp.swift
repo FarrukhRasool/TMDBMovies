@@ -17,20 +17,20 @@ struct DemoProjectApp: App {
             let userSession = UserSession()
             let apiConfig = APIConfiguration(baseURL: Constants.baseURL, accessToken: Constants.accessToken)
             let networkService = NetworkService(apiConfig: apiConfig)
+            let localService = LocalService(defaults: UserDefaults.standard)
 
             // Data layer: repositories
-            let movieRepository = MovieListingRepositoryImp(apiService: networkService)
-            let profileRepository = ProfileRepositoryImp(apiService: networkService)
-            let favoriteRepository = FavoriteMovieRepositoryImp(apiService: networkService, defaults: .standard)
+            let movieRepository = MovieListingRepositoryImpl(priority: .remoteOnly, apiService: networkService, localService: localService)
+            let profileRepository = ProfileRepositoryImpl(apiService: networkService)
+            let favoriteRepository = FavoriteMovieRepositoryImpl(apiService: networkService, defaults: .standard)
 
             // Domain layer: use cases
             let fetchListing = FetchListOfMoviesUseCase(service: movieRepository)
             let fetchProfile = FetchProfileUseCase(service: profileRepository, userSession: userSession)
     
             // Presentation
-            homeViewModel = HomeViewModel(listOfMoviesUseCase: fetchListing,
-                                                               profileUseCase: fetchProfile)
-            likeManager = LikeManager(request: favoriteRepository, defaults: .standard, userSession: userSession)
+            homeViewModel = HomeViewModel(listOfMoviesUseCase: fetchListing, profileUseCase: fetchProfile)
+            likeManager = LikeManager(request: favoriteRepository, userSession: userSession)
         }
 
     var body: some Scene {

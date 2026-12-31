@@ -39,7 +39,7 @@ struct MovieCardView: View {
                         }
                     }
                 }) {
-                    Image(systemName: likeManager.favoriteMovies.contains(movie) ? "heart.fill" : "heart")
+                    Image(systemName: likeManager.isFavorite(movie) ? "heart.fill" : "heart")
                         .font(.system(size: 20))
                         .padding(8)
                         .background(

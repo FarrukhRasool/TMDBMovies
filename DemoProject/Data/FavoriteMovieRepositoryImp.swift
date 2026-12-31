@@ -1,5 +1,5 @@
 //
-//  AddToFavoriteMovieRepositoryImp.swift
+//  FavoriteMovieRepositoryImpl.swift
 //  DemoProject
 //
 //  Created by Farrukh on 30/12/2026.
@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct FavoriteMovieRepositoryImp: FaviourateMoviesRepository {
+struct FavoriteMovieRepositoryImpl: FavoriteMoviesRepository {
     private let apiService : NetworkServiceProtocol
     private let defaults: UserDefaults
     let dataKey = "favoriteMovies"
@@ -23,14 +23,14 @@ struct FavoriteMovieRepositoryImp: FaviourateMoviesRepository {
         request.body = AddToFavoriteMovieRequestModel(mediaType: "movie", mediaId: movie.id, favorite: isFavorite)
         _ = try await apiService.sendRequest(with: request, responseType: AddToFavoriteMovieModel.self)
 
-        var movies = try getFaviourateMovies()
+        var movies = try loadMovies()
         if isFavorite { movies.append(movie) } else { movies.removeAll { $0 == movie } }
         defaults.set(try JSONEncoder().encode(movies), forKey: dataKey)
         return movies
     }
     
    
-    func getFaviourateMovies() throws -> [MovieModel] {
+    func loadMovies() throws -> [MovieModel] {
         guard let data = self.defaults.data(forKey: self.dataKey) else {
             return []
         }
@@ -39,15 +39,6 @@ struct FavoriteMovieRepositoryImp: FaviourateMoviesRepository {
             return movies
         } catch {
             throw APIError.decodingError
-        }
-    }
-    
-    func saveFaviourateMovies(movies: [MovieModel], key: String) throws {
-        do {
-            let data = try JSONEncoder().encode(movies)
-            self.defaults.set(data, forKey: key)
-        } catch {
-            throw APIError.encoddingError
         }
     }
     

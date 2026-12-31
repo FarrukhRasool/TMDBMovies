@@ -26,11 +26,12 @@ class HomeViewModel {
     
     func load() async {
         do {
-            try await self.profileUseCase.getProfileInfo()
             self.movies = try await self.listOfMoviesUseCase.getListOfMovies()
         } catch let e {
             errorMessage = e.localizedDescription
         }
+       
+        try? await self.profileUseCase.getProfileInfo()
     }
     
     var filteredMovies: [MovieModel] {

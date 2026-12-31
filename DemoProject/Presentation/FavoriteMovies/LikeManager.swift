@@ -6,18 +6,21 @@
 //
 import Foundation
 
+enum FavoriteError: LocalizedError {
+    case notLoggedIn
+    var errorDescription: String? { "Please wait until your profile has loaded." }
+}
+
 @Observable
 class LikeManager {
-    let request : FaviourateMoviesRepository
-    let defaults : UserDefaults
+    let request : FavoriteMoviesRepository
     var favoriteMovies : [MovieModel] = []
     var userSession: UserSession
     
-    init(request: FaviourateMoviesRepository, defaults: UserDefaults, userSession: UserSession){
+    init(request: FavoriteMoviesRepository, userSession: UserSession){
         self.request = request
-        self.defaults = defaults
         self.userSession = userSession
-        self.favoriteMovies = (try? self.request.getFaviourateMovies()) ?? []
+        self.favoriteMovies = (try? self.request.loadMovies()) ?? []
     }
    
 
@@ -26,7 +29,7 @@ class LikeManager {
     }
     
     func toggleLike(_ movie: MovieModel) async throws {
-        guard let accountID = self.userSession.id else { return }
+        guard let accountID = userSession.id else { throw FavoriteError.notLoggedIn }
         favoriteMovies = try await self.request.setFavorite(movie,
                                                           isFavorite: !isFavorite(movie),
                                                           accountID: accountID)

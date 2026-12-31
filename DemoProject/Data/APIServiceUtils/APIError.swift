@@ -36,7 +36,7 @@ enum HTTPSError: Int, LocalizedError {
 }
 
 
-enum APIError: Error, LocalizedError {
+enum APIError: Error, LocalizedError, Equatable {
     case httpError(HTTPSError)
     case decodingError
     case networkError

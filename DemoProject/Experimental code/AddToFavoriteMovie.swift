@@ -21,7 +21,7 @@
 //    }
 //    
 //    func addToFavorite() async throws {
-//        let result = try await self.service.addToFaviourateMovies(id: 1, model: requestModel)
+//        let result = try await self.service.addToFavoriteMovies(id: 1, model: requestModel)
 //        print(result.message)
 //    }
 //}

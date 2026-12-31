@@ -1,5 +1,5 @@
 //
-//  ProfileRepositoryImp.swift
+//  ProfileRepositoryImpl.swift
 //  DemoProject
 //
 //  Created by Farrukh on 30/12/2026.
@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct ProfileRepositoryImp: ProfileRepository {
+struct ProfileRepositoryImpl: ProfileRepository {
     private let apiService : NetworkServiceProtocol
     
     init(apiService: NetworkServiceProtocol) {

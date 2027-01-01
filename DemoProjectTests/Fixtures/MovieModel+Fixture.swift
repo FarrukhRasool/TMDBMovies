@@ -21,3 +21,5 @@ extension MovieModel {
                    video: false, voteAverage: voteAverage, voteCount: 0, imageURL: nil)
     }
 }
+
+

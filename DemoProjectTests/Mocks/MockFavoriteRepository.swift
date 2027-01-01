@@ -7,6 +7,7 @@
 
 import Testing
 @testable import DemoProject
+import FavoriteFeature
 
 class MockFavoriteRepository: FavoriteMoviesRepository {
     var store: [MovieModel] = []
@@ -17,7 +18,7 @@ class MockFavoriteRepository: FavoriteMoviesRepository {
         self.errorMessage = errorMessage
     }
     
-    func setFavorite(_ movie: DemoProject.MovieModel, isFavorite: Bool, accountID: Int) async throws -> [DemoProject.MovieModel] {
+    func setFavorite(_ movie: FavoriteFeature.FavoriteMovieModel, isFavorite: Bool, accountID: Int) async throws -> [FavoriteFeature.FavoriteMovieModel] {
         if let error = errorMessage { throw error }
         if isFavorite {
             self.store.append(movie)

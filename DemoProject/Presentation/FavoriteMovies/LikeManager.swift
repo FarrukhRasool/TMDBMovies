@@ -5,6 +5,8 @@
 //  Created by Farrukh on 29/12/2026.
 //
 import Foundation
+import FavoriteFeature
+import LocalStorage
 
 enum FavoriteError: LocalizedError {
     case notLoggedIn
@@ -16,23 +18,25 @@ class LikeManager {
     let request : FavoriteMoviesRepository
     var favoriteMovies : [MovieModel] = []
     var userSession: UserSession
+    var localService: LocalServiceProtocol
     
-    init(request: FavoriteMoviesRepository, userSession: UserSession){
+    init(request: FavoriteMoviesRepository, userSession: UserSession, localService: LocalServiceProtocol){
         self.request = request
         self.userSession = userSession
-        self.favoriteMovies = (try? self.request.loadMovies()) ?? []
+        self.localService = localService
+        self.favoriteMovies = (try? self.localService.load(keyName: LocalStorageKey.favorites.rawValue, type: [MovieModel].self)) ?? []
     }
-   
-
-    func isFavorite(_ model: MovieModel) -> Bool{
-        return favoriteMovies.contains(model)
+    
+    func isFavorite(_ movie: MovieModel) -> Bool {
+        favoriteMovies.contains { $0.id == movie.id }
     }
     
     func toggleLike(_ movie: MovieModel) async throws {
         guard let accountID = userSession.id else { throw FavoriteError.notLoggedIn }
-        favoriteMovies = try await self.request.setFavorite(movie,
+        let result = try await self.request.setFavorite(FavoriteMovieModel(movie),
                                                           isFavorite: !isFavorite(movie),
                                                           accountID: accountID)
+        favoriteMovies = result.map({ MovieModel($0)})
     }
     
 }

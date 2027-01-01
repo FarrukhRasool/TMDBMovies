@@ -8,6 +8,8 @@
 import SwiftUI
 import Foundation
 import Networking
+import LocalStorage
+import FavoriteFeature
 
 @main
 struct DemoProjectApp: App {
@@ -18,12 +20,12 @@ struct DemoProjectApp: App {
             let userSession = UserSession()
             let apiConfig = NetworkConfiguration(baseURL: Constants.baseURL, accessToken: Constants.accessToken)
             let networkService = NetworkService(apiConfig: apiConfig)
-            let localService = LocalService(defaults: UserDefaults.standard)
+            let localService = LocalService()
 
             // Data layer: repositories
-            let movieRepository = MovieListingRepositoryImpl(priority: .remoteOnly, apiService: networkService, localService: localService)
+            let movieRepository = MovieListingRepositoryImpl(priority: .localOnly, apiService: networkService, localService: localService)
             let profileRepository = ProfileRepositoryImpl(apiService: networkService)
-            let favoriteRepository = FavoriteMovieRepositoryImpl(apiService: networkService, defaults: .standard)
+            let favoriteRepository = FavoriteMovieRepositoryImpl(apiService: networkService, localService: localService)
 
             // Domain layer: use cases
             let fetchListing = FetchListOfMoviesUseCase(service: movieRepository)
@@ -31,7 +33,7 @@ struct DemoProjectApp: App {
     
             // Presentation
             homeViewModel = HomeViewModel(listOfMoviesUseCase: fetchListing, profileUseCase: fetchProfile)
-            likeManager = LikeManager(request: favoriteRepository, userSession: userSession)
+            likeManager = LikeManager(request: favoriteRepository, userSession: userSession, localService: localService)
         }
 
     var body: some Scene {

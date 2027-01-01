@@ -5,6 +5,7 @@
 //  Created by Farrukh on 28/12/2026.
 //
 import Networking
+import LocalStorage
 
 enum DecisionPolicy {
     case remoteOnly
@@ -38,7 +39,7 @@ struct MovieListingRepositoryImpl: MovieListingRepository {
                 try self.saveToLocal(model: results)
                 return results
             } catch {
-                guard let cache = try? self.loadMoviesFromLocal() else { throw APIError.networkError }
+                guard let cache = try? self.loadMoviesFromLocal() else { throw LocalStorageError.dataNotFound }
                 return cache
             }
         case .localFirst:
@@ -63,7 +64,7 @@ struct MovieListingRepositoryImpl: MovieListingRepository {
     }
     
     func saveToLocal(model: ListOfMovies) throws {
-        try self.localService.save(keyName: LocalStorageKey.movies.rawValue, type: model)
+        try self.localService.save(keyName: LocalStorageKey.movies.rawValue, model: model)
     }
     
 }

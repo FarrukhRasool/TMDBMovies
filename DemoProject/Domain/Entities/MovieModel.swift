@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import FavoriteFeature
 
 enum ImageSizes : String {
     case w185, w500, original
@@ -70,5 +71,25 @@ struct MovieModel: Codable, Identifiable, Hashable {
         case voteAverage = "vote_average"
         case voteCount = "vote_count"
         case imageURL
+    }
+}
+
+import FavoriteFeature
+
+extension FavoriteMovieModel {
+    init(_ movie: MovieModel) {
+        self.init(id: movie.id, title: movie.title, overview: movie.overview,
+                  posterPath: movie.posterPath, voteAverage: movie.voteAverage)
+    }
+}
+
+extension MovieModel {
+    /// Loses data: fields that favorites don't store get default values.
+    init(_ favorite: FavoriteMovieModel) {
+        self.init(id: favorite.id, adult: false, backdropPath: nil, genreIds: [],
+                  originalLanguage: "", orignalTitle: favorite.title, overview: favorite.overview,
+                  posterPath: favorite.posterPath, popularity: 0, releaseDate: nil,
+                  title: favorite.title, video: false, voteAverage: favorite.voteAverage,
+                  voteCount: 0, imageURL: nil)
     }
 }

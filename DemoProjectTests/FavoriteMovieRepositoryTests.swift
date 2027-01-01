@@ -9,7 +9,7 @@
 import Testing
 import Foundation
 import Networking
-
+import FavoriteFeature 
 class FavoriteMovieRepositoryTests {
     var mockNetwork = MockNetworkService()
     var defaults = UserDefaults(suiteName: "FavoriteRepoTests-\(UUID().uuidString)")!
@@ -19,7 +19,7 @@ class FavoriteMovieRepositoryTests {
     func makeFravoriteMovieRepositoryImpl() -> FavoriteMovieRepositoryImpl {
        let responseModel = AddToFavoriteMovieModel(success: true, message: "Added")
        mockNetwork.response = responseModel
-       return FavoriteMovieRepositoryImpl(apiService: mockNetwork, defaults: defaults)
+        return FavoriteMovieRepositoryImpl(apiService: mockNetwork, localService: defaults)
         
     }
     

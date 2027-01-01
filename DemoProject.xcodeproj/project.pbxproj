@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		1FB8AACB30E79D6400AD4B9D /* Networking in Frameworks */ = {isa = PBXBuildFile; productRef = 1FB8AACA30E79D6400AD4B9D /* Networking */; };
+		1FB8AACE30E7B4A500AD4B9D /* LocalStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 1FB8AACD30E7B4A500AD4B9D /* LocalStorage */; };
+		1FB8AAD130E7BDFD00AD4B9D /* FavoriteFeature in Frameworks */ = {isa = PBXBuildFile; productRef = 1FB8AAD030E7BDFD00AD4B9D /* FavoriteFeature */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -63,7 +65,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1FB8AACE30E7B4A500AD4B9D /* LocalStorage in Frameworks */,
 				1FB8AACB30E79D6400AD4B9D /* Networking in Frameworks */,
+				1FB8AAD130E7BDFD00AD4B9D /* FavoriteFeature in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -132,6 +136,8 @@
 			name = DemoProject;
 			packageProductDependencies = (
 				1FB8AACA30E79D6400AD4B9D /* Networking */,
+				1FB8AACD30E7B4A500AD4B9D /* LocalStorage */,
+				1FB8AAD030E7BDFD00AD4B9D /* FavoriteFeature */,
 			);
 			productName = DemoProject;
 			productReference = 1FA463643072997C0080AD6A /* DemoProject.app */;
@@ -167,6 +173,8 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				1FB8AAC930E79D6400AD4B9D /* XCLocalSwiftPackageReference "Packages/Networking" */,
+				1FB8AACC30E7B4A500AD4B9D /* XCLocalSwiftPackageReference "Packages/LocalStorage" */,
+				1FB8AACF30E7BDFD00AD4B9D /* XCLocalSwiftPackageReference "Packages/FavoriteFeature" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 1FA463653072997C0080AD6A /* Products */;
@@ -512,12 +520,28 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/Networking;
 		};
+		1FB8AACC30E7B4A500AD4B9D /* XCLocalSwiftPackageReference "Packages/LocalStorage" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/LocalStorage;
+		};
+		1FB8AACF30E7BDFD00AD4B9D /* XCLocalSwiftPackageReference "Packages/FavoriteFeature" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/FavoriteFeature;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
 		1FB8AACA30E79D6400AD4B9D /* Networking */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = Networking;
+		};
+		1FB8AACD30E7B4A500AD4B9D /* LocalStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LocalStorage;
+		};
+		1FB8AAD030E7BDFD00AD4B9D /* FavoriteFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = FavoriteFeature;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

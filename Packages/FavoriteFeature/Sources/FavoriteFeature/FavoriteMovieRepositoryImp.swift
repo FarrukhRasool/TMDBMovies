@@ -7,40 +7,34 @@
 
 import Foundation
 import Networking
+import LocalStorage
 
-struct FavoriteMovieRepositoryImpl: FavoriteMoviesRepository {
+public struct FavoriteMovieRepositoryImpl: FavoriteMoviesRepository {
     private let apiService : NetworkServiceProtocol
-    private let defaults: UserDefaults
-    let dataKey = "favoriteMovies"
+    private let localService: LocalServiceProtocol
     
-    init(apiService: NetworkServiceProtocol, defaults: UserDefaults) {
+    public init(apiService: NetworkServiceProtocol, localService: LocalServiceProtocol) {
         self.apiService = apiService
-        self.defaults = defaults
+        self.localService  = localService
     }
     
     
-    func setFavorite(_ movie: MovieModel, isFavorite: Bool, accountID: Int) async throws -> [MovieModel] {
+    public func setFavorite(_ movie: FavoriteMovieModel, isFavorite: Bool, accountID: Int) async throws -> [FavoriteMovieModel] {
         var request = AddToFavouriteAPIRequest(id: accountID)
         request.body = AddToFavoriteMovieRequestModel(mediaType: "movie", mediaId: movie.id, favorite: isFavorite)
         _ = try await apiService.sendRequest(with: request, responseType: AddToFavoriteMovieModel.self)
 
         var movies = try loadMovies()
         if isFavorite { movies.append(movie) } else { movies.removeAll { $0 == movie } }
-        defaults.set(try JSONEncoder().encode(movies), forKey: dataKey)
+        try self.localService.save(keyName: LocalStorageKey.favorites.rawValue, model: movies)
         return movies
     }
     
    
-    func loadMovies() throws -> [MovieModel] {
-        guard let data = self.defaults.data(forKey: self.dataKey) else {
+    func loadMovies() throws -> [FavoriteMovieModel] {
+        guard let movies = try? self.localService.load(keyName: LocalStorageKey.favorites.rawValue, type: [FavoriteMovieModel].self) else {
             return []
         }
-        do {
-            let movies = try JSONDecoder().decode([MovieModel].self, from: data)
-            return movies
-        } catch {
-            throw APIError.decodingError
-        }
+        return movies
     }
-    
 }

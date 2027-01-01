@@ -7,13 +7,18 @@
 import Foundation
 
 
-nonisolated struct AddToFavoriteMovieModel: Codable {
+public nonisolated struct AddToFavoriteMovieModel: Codable, Sendable {
     let success: Bool
     let message: String
     
-    enum CodingKeys: String, CodingKey {
+    public enum CodingKeys: String, CodingKey {
         case success = "success"
         case message = "status_message"
+    }
+    
+    public init(success: Bool, message: String) {
+        self.success = success
+        self.message = message
     }
 }
 

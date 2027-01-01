@@ -21,20 +21,7 @@ struct MovieListingAPIRequest: JSONRequestable {
 }
 
 
-struct AddToFavouriteAPIRequest: JSONRequestable {
-    var queryParams: [String : String]?
-    var body: Encodable?
-    
-    var id: Int
-    
-    var endPoint: String {
-        return String(format: Constants.addToFavoritePath, id)
-    }
-    
-    var method: HTTPMethod {
-            return .post
-    }
-}
+
 
 
 struct GetAccountInfoRequest: JSONRequestable {

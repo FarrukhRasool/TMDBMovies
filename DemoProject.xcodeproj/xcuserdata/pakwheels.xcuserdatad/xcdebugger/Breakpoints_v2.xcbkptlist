@@ -20,5 +20,115 @@
             landmarkType = "3">
          </BreakpointContent>
       </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "D6F2C402-3B8D-4AAF-8018-0B433C57B44F"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "Packages/FavoriteFeature/Sources/FavoriteFeature/FavoriteMovieRepositoryImp.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "29"
+            endingLineNumber = "29"
+            landmarkName = "setFavorite(_:isFavorite:accountID:)"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "46545D19-5A21-438F-8A6A-5A1934A6E5A0"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "Packages/FavoriteFeature/Sources/FavoriteFeature/FavoriteMovieRepositoryImp.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "24"
+            endingLineNumber = "24"
+            landmarkName = "setFavorite(_:isFavorite:accountID:)"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "07EBA4EF-BF0D-4A45-9E69-19D75A2BD6C5"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "Packages/FavoriteFeature/Sources/FavoriteFeature/FavoriteMovieRepositoryImp.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "25"
+            endingLineNumber = "25"
+            landmarkName = "setFavorite(_:isFavorite:accountID:)"
+            landmarkType = "7">
+            <Locations>
+               <Location
+                  uuid = "07EBA4EF-BF0D-4A45-9E69-19D75A2BD6C5 - cf1b92dba96880cb"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "FavoriteFeature.FavoriteMovieRepositoryImpl.setFavorite(_: FavoriteFeature.FavoriteMovieModel, isFavorite: Swift.Bool, accountID: Swift.Int) async throws -&gt; Swift.Array&lt;FavoriteFeature.FavoriteMovieModel&gt;"
+                  moduleName = "DemoProject.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/pakwheels/Desktop/DemoProject/Packages/FavoriteFeature/Sources/FavoriteFeature/FavoriteMovieRepositoryImp.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "25"
+                  endingLineNumber = "25">
+               </Location>
+               <Location
+                  uuid = "07EBA4EF-BF0D-4A45-9E69-19D75A2BD6C5 - b253e128fe7151a0"
+                  shouldBeEnabled = "Yes"
+                  ignoreCount = "0"
+                  continueAfterRunningActions = "No"
+                  symbolName = "(1) await resume partial function for FavoriteFeature.FavoriteMovieRepositoryImpl.setFavorite(_: FavoriteFeature.FavoriteMovieModel, isFavorite: Swift.Bool, accountID: Swift.Int) async throws -&gt; Swift.Array&lt;FavoriteFeature.FavoriteMovieModel&gt;"
+                  moduleName = "DemoProject.debug.dylib"
+                  usesParentBreakpointCondition = "Yes"
+                  urlString = "file:///Users/pakwheels/Desktop/DemoProject/Packages/FavoriteFeature/Sources/FavoriteFeature/FavoriteMovieRepositoryImp.swift"
+                  startingColumnNumber = "9223372036854775807"
+                  endingColumnNumber = "9223372036854775807"
+                  startingLineNumber = "25"
+                  endingLineNumber = "25">
+               </Location>
+            </Locations>
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "52EB6373-38F9-452D-90C6-5640F79E6538"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "Packages/FavoriteFeature/Sources/FavoriteFeature/FavoriteMovieRepositoryImp.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "38"
+            endingLineNumber = "38"
+            landmarkName = "loadMovies()"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
+      <BreakpointProxy
+         BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
+         <BreakpointContent
+            uuid = "2A83C7CD-BDFC-4126-8FAB-B1F49A197C12"
+            shouldBeEnabled = "Yes"
+            ignoreCount = "0"
+            continueAfterRunningActions = "No"
+            filePath = "Packages/FavoriteFeature/Sources/FavoriteFeature/FavoriteMovieRepositoryImp.swift"
+            startingColumnNumber = "9223372036854775807"
+            endingColumnNumber = "9223372036854775807"
+            startingLineNumber = "35"
+            endingLineNumber = "35"
+            landmarkName = "loadMovies()"
+            landmarkType = "7">
+         </BreakpointContent>
+      </BreakpointProxy>
    </Breakpoints>
 </Bucket>

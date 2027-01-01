@@ -7,16 +7,22 @@
 import Foundation
 
 
+public protocol HTTPSession: Sendable {
+    func data(for request: URLRequest) async throws -> (Data, URLResponse)
+}
+
+extension URLSession: HTTPSession { }
+
 public protocol NetworkServiceProtocol {
     func sendRequest<ResponseModel : Decodable & Sendable>(with request: JSONRequestable, responseType: ResponseModel.Type) async throws -> ResponseModel
 }
 
 
 public nonisolated struct NetworkService: NetworkServiceProtocol {
-    let session: URLSession
+    let session: HTTPSession
     let apiConfig : NetworkConfiguration
     
-    public init(urlSession: URLSession = URLSession.shared,
+    public init(urlSession: HTTPSession = URLSession.shared,
          apiConfig: NetworkConfiguration) {
         self.session = urlSession
         self.apiConfig = apiConfig

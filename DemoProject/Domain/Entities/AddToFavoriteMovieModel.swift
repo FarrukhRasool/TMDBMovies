@@ -7,7 +7,7 @@
 import Foundation
 
 
-struct AddToFavoriteMovieModel: Codable {
+nonisolated struct AddToFavoriteMovieModel: Codable {
     let success: Bool
     let message: String
     

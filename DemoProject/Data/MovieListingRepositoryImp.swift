@@ -4,6 +4,7 @@
 //
 //  Created by Farrukh on 28/12/2026.
 //
+import Networking
 
 enum DecisionPolicy {
     case remoteOnly
@@ -58,13 +59,11 @@ struct MovieListingRepositoryImpl: MovieListingRepository {
     }
     
     func loadMoviesFromLocal() throws -> ListOfMovies {
-        let request = MoviesLocalRequest()
-        return try self.localService.load(keyName: request.keyName, type: ListOfMovies.self)
+        return try self.localService.load(keyName: LocalStorageKey.movies.rawValue, type: ListOfMovies.self)
     }
     
     func saveToLocal(model: ListOfMovies) throws {
-        let request = MoviesLocalRequest()
-        try self.localService.save(keyName: request.keyName, type: model)
+        try self.localService.save(keyName: LocalStorageKey.movies.rawValue, type: model)
     }
     
 }

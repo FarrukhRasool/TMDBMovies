@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import Networking
 
 struct ProfileRepositoryImpl: ProfileRepository {
     private let apiService : NetworkServiceProtocol

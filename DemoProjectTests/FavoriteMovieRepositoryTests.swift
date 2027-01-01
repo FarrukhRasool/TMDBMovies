@@ -8,6 +8,7 @@
 @testable import DemoProject
 import Testing
 import Foundation
+import Networking
 
 class FavoriteMovieRepositoryTests {
     var mockNetwork = MockNetworkService()
@@ -28,13 +29,14 @@ class FavoriteMovieRepositoryTests {
         let _ = try await sut.setFavorite(movie, isFavorite: true, accountID: 42)
         
         #expect(mockNetwork.requests.first!.endPoint == String(format: Constants.addToFavoritePath, 42))
-        #expect(mockNetwork.requests.first!.method == HTTPSMethod.post)
+        #expect(mockNetwork.requests.first!.method == HTTPMethod.post)
     }
     
     @Test func testAddedToFavoriteWithSuccessAPI() async throws {
         let sut = self.makeFravoriteMovieRepositoryImpl()
         let _ = try await sut.setFavorite(movie, isFavorite: true, accountID: 42)
-        #expect(sut.loadMovies() == [self.movie])
+        let result = try sut.loadMovies()
+        #expect(result == [self.movie])
     }
     
     @Test func testRemoveFromFavoriteWithSuccessAPI() async throws {

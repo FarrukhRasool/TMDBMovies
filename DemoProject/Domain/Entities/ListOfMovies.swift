@@ -5,7 +5,7 @@
 //  Created by Farrukh on 28/12/2026.
 //
 
-struct ListOfMovies: Codable {
+nonisolated struct ListOfMovies: Codable {
     let page: Int
     let movies: [MovieModel]
     

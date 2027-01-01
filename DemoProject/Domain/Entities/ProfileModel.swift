@@ -5,7 +5,7 @@
 //  Created by Farrukh on 29/12/2026.
 //
 
-struct ProfileModel: Codable {
+nonisolated struct ProfileModel: Codable, Sendable {
     let username: String
     let id: Int
     

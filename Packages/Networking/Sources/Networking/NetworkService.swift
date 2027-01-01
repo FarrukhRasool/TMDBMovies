@@ -6,27 +6,23 @@
 //
 import Foundation
 
-struct APIConfiguration {
-    let baseURL: URL
-    let accessToken: String
-}
 
-protocol NetworkServiceProtocol {
-    func sendRequest<ResponseModel : Decodable>(with request: JSONRequestable, responseType: ResponseModel.Type) async throws -> ResponseModel
+public protocol NetworkServiceProtocol {
+    func sendRequest<ResponseModel : Decodable & Sendable>(with request: JSONRequestable, responseType: ResponseModel.Type) async throws -> ResponseModel
 }
 
 
-nonisolated struct NetworkService: NetworkServiceProtocol {
+public nonisolated struct NetworkService: NetworkServiceProtocol {
     let session: URLSession
-    let apiConfig : APIConfiguration
+    let apiConfig : NetworkConfiguration
     
-    init(urlSession: URLSession = URLSession.shared,
-         apiConfig: APIConfiguration) {
+    public init(urlSession: URLSession = URLSession.shared,
+         apiConfig: NetworkConfiguration) {
         self.session = urlSession
         self.apiConfig = apiConfig
     }
     
-    func sendRequest<ResponseModel : Decodable>(with request: JSONRequestable, responseType: ResponseModel.Type) async throws -> ResponseModel {
+    public func sendRequest<ResponseModel : Decodable & Sendable>(with request: JSONRequestable, responseType: ResponseModel.Type) async throws -> ResponseModel {
         let urlRequest = try request.getURLRequest(baseURL: self.apiConfig.baseURL, accessToken: self.apiConfig.accessToken)
         let (data, response) = try await self.session.data(for: urlRequest)
         guard let http = response as? HTTPURLResponse else {

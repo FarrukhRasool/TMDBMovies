@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import Networking
 
 struct FavoriteMovieRepositoryImpl: FavoriteMoviesRepository {
     private let apiService : NetworkServiceProtocol

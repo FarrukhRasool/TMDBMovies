@@ -5,7 +5,7 @@
 //  Created by Farrukh on 28/12/2026.
 //
 import Foundation
-
+import Networking
 
 struct MovieListingAPIRequest: JSONRequestable {
     var queryParams: [String : String]?
@@ -15,7 +15,7 @@ struct MovieListingAPIRequest: JSONRequestable {
         Constants.dicoverMoviesPath
     }
     
-    var method: HTTPSMethod {
+    var method: HTTPMethod {
        return .get
     }
 }
@@ -31,7 +31,7 @@ struct AddToFavouriteAPIRequest: JSONRequestable {
         return String(format: Constants.addToFavoritePath, id)
     }
     
-    var method: HTTPSMethod {
+    var method: HTTPMethod {
             return .post
     }
 }
@@ -45,7 +45,7 @@ struct GetAccountInfoRequest: JSONRequestable {
         Constants.getAccountInfoPath
     }
     
-    var method: HTTPSMethod {
+    var method: HTTPMethod {
         return .get
     }
 }

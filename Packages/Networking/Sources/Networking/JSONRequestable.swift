@@ -1,15 +1,14 @@
 //
-//  ServiceProtocol.swift
+//  JSONRequestable.swift
 //  DemoProject
 //
 //  Created by Farrukh on 28/12/2026.
 //
 import Foundation
 
-
-protocol JSONRequestable {
+public protocol JSONRequestable {
     var endPoint : String { get }
-    var method : HTTPSMethod { get }
+    var method : HTTPMethod { get }
     var body: Encodable? { get set }
     var queryParams: [String: String]? { get set }
     func getURL(baseURL: URL) -> URL
@@ -17,7 +16,7 @@ protocol JSONRequestable {
 }
 
 
-extension JSONRequestable {
+public extension JSONRequestable {
     var body: Encodable? {
         nil
     }

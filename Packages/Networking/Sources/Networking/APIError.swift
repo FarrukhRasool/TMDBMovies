@@ -4,18 +4,9 @@
 //
 //  Created by Farrukh on 29/12/2026.
 //
-
 import Foundation
 
-enum HTTPSMethod : String {
-    case get = "GET"
-    case post = "POST"
-    case put = "PUT"
-    case delete = "DELETE"
-}
-
-
-enum HTTPSError: Int, LocalizedError {
+public enum HTTPSError: Int, LocalizedError {
     case badRequest = 400
     case unAuthorisedAccess = 401
     case notAllowed  = 403
@@ -23,7 +14,7 @@ enum HTTPSError: Int, LocalizedError {
     case serverError = 500
     case unknown = 0
     
-    var errorDescription: String? {
+    public var errorDescription: String? {
         switch self {
         case .badRequest: "bad request"
         case .unAuthorisedAccess: "unauthorised access"
@@ -36,13 +27,13 @@ enum HTTPSError: Int, LocalizedError {
 }
 
 
-enum APIError: Error, LocalizedError, Equatable {
+public enum APIError: Error, LocalizedError, Equatable {
     case httpError(HTTPSError)
     case decodingError
     case networkError
     case encoddingError
     
-    var errorDescription: String? {
+    public var errorDescription: String? {
         switch self {
         case .decodingError: "failed to decode"
         case .networkError: "network error"

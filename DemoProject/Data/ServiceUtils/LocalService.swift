@@ -5,6 +5,7 @@
 //  Created by Farrukh on 31/12/2026.
 //
 import Foundation
+import Networking
 
 protocol LocalServiceProtocol {
     func load<T: Decodable>(keyName: String, type: T.Type) throws -> T

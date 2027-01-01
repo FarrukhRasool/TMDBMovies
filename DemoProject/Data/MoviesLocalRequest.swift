@@ -6,17 +6,7 @@
 //
 import Foundation
 
-protocol LocalRequestProtocol {
-    var defaults : UserDefaults { get }
-    var keyName : String { get }
-}
-
-struct MoviesLocalRequest: LocalRequestProtocol {
-    var defaults: UserDefaults {
-        UserDefaults.standard
-    }
-    
-    var keyName: String {
-        "tmdb-movies"
-    }
+enum LocalStorageKey: String {
+    case movies = "tmdb-movies"
+    case favorites = "favoriteMovies"
 }

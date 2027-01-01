@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		1FB8AACB30E79D6400AD4B9D /* Networking in Frameworks */ = {isa = PBXBuildFile; productRef = 1FB8AACA30E79D6400AD4B9D /* Networking */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		1F05274730E641600012E278 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -59,6 +63,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1FB8AACB30E79D6400AD4B9D /* Networking in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -126,6 +131,7 @@
 			);
 			name = DemoProject;
 			packageProductDependencies = (
+				1FB8AACA30E79D6400AD4B9D /* Networking */,
 			);
 			productName = DemoProject;
 			productReference = 1FA463643072997C0080AD6A /* DemoProject.app */;
@@ -159,6 +165,9 @@
 			);
 			mainGroup = 1FA4635B3072997C0080AD6A;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				1FB8AAC930E79D6400AD4B9D /* XCLocalSwiftPackageReference "Packages/Networking" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 1FA463653072997C0080AD6A /* Products */;
 			projectDirPath = "";
@@ -497,6 +506,20 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		1FB8AAC930E79D6400AD4B9D /* XCLocalSwiftPackageReference "Packages/Networking" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/Networking;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1FB8AACA30E79D6400AD4B9D /* Networking */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Networking;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 1FA4635C3072997C0080AD6A /* Project object */;
 }

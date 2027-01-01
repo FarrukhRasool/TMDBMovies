@@ -7,6 +7,7 @@
 
 import SwiftUI
 import Foundation
+import Networking
 
 @main
 struct DemoProjectApp: App {
@@ -15,7 +16,7 @@ struct DemoProjectApp: App {
 
         init() {
             let userSession = UserSession()
-            let apiConfig = APIConfiguration(baseURL: Constants.baseURL, accessToken: Constants.accessToken)
+            let apiConfig = NetworkConfiguration(baseURL: Constants.baseURL, accessToken: Constants.accessToken)
             let networkService = NetworkService(apiConfig: apiConfig)
             let localService = LocalService(defaults: UserDefaults.standard)
 
